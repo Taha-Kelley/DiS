@@ -1,0 +1,43 @@
+# NOTICE
+
+DiS — Free & local YouTube downloader
+Copyright 2026 Taha Kelley
+
+This product is licensed under the Apache License, Version 2.0 (see `LICENSE`).
+
+## Project origin
+
+DiS was created by Taha Kelley together with a **custom-built AI agent** that drafted the
+architecture, code and user interface from scratch. Taha Kelley directed the work and carried
+out the hands-on engineering that turned it into a finished product: bug fixing, testing
+(including live YouTube downloads and the frozen Windows build), code corrections and review,
+UI/UX decisions and packaging.
+
+## Third-party components
+
+DiS bundles or depends on the following open-source components. They are used under their own
+licenses; nothing here changes those licenses.
+
+| Component | Used for | License | Project |
+| --- | --- | --- | --- |
+| yt-dlp | Reading video metadata and downloading media | Unlicense | https://github.com/yt-dlp/yt-dlp |
+| yt-dlp-ejs | JavaScript challenge solver scripts for yt-dlp | Unlicense / MIT / ISC | https://github.com/yt-dlp/yt-dlp-ejs |
+| PySide6 (Qt for Python) | Native desktop widgets and rendering | LGPL-3.0 / GPL-2.0 / GPL-3.0 | https://doc.qt.io/qtforpython-6/ |
+| Node.js | Runs the JavaScript challenge scripts bundled with yt-dlp-ejs | MIT | https://nodejs.org/ |
+| FFmpeg / FFprobe | Merging streams, MP3/M4A/WAV conversion, metadata and cover art | GPL-3.0 (gyan.dev essentials build) / LGPL-2.1+ upstream | https://ffmpeg.org/ · https://www.gyan.dev/ffmpeg/builds/ |
+| Inter | Interface typeface | SIL Open Font License 1.1 | https://rsms.me/inter/ |
+| Lucide | Interface icons (generated into `dis_app/lucide_data.py`) | ISC | https://lucide.dev/ |
+| shadcn/ui | Design language and token values (preset `b56mLA`); no shadcn/ui code is shipped | MIT | https://ui.shadcn.com/ |
+| Brotli | Compressed HTTP responses for yt-dlp | MIT | https://github.com/google/brotli |
+| certifi | CA bundle for HTTPS requests | MPL-2.0 | https://github.com/certifi/python-certifi |
+| mutagen | Audio metadata written by yt-dlp | GPL-2.0-or-later | https://mutagen.readthedocs.io/ |
+| pycryptodomex | AES support used by yt-dlp | BSD-2-Clause / Public Domain | https://github.com/Legrandin/pycryptodome |
+| requests | Thumbnail downloads | Apache-2.0 | https://requests.readthedocs.io/ |
+| urllib3 | HTTP transport | MIT | https://urllib3.readthedocs.io/ |
+| websockets | WebSocket transport used by yt-dlp | BSD-3-Clause | https://github.com/python-websockets/websockets |
+
+License texts for fonts and icons are shipped next to the assets:
+`dis_app/assets/fonts/Inter-LICENSE.txt` and `dis_app/assets/lucide-LICENSE.txt`.
+
+DiS is an independent project and is not affiliated with, endorsed by, or connected to YouTube,
+Google, or MediaHuman. All product names and trademarks belong to their respective owners.
