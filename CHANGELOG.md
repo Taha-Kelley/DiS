@@ -4,6 +4,17 @@ All notable changes to DiS are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **DiS for Android** (`android/`) — native Kotlin app for Android 10+ (`minSdk 29`, `targetSdk 35`) with a fully on-device engine (Python 3.12 + FFmpeg via youtubedl-android 0.18.1, vendored yt-dlp 2026.12.12):
+  - video quality picker (up to 4K/8K, merged with FFmpeg), MP3 320/192/128 kbps, original M4A and lossless WAV;
+  - Home / Library / Settings with System, Light and Dark themes;
+  - share-to-DiS intent for YouTube links, download notifications, MediaStore publishing to `Movies/DiS`;
+  - Settings → *YouTube session* with `cookies.txt` import/remove for YouTube's bot check;
+  - Gradle wrapper, signed release build, arm64-v8a and universal APKs.
+
 ## [1.0.0] — 2026-12-29
 
 First public release.

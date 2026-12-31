@@ -7,6 +7,8 @@ DiS fetches every video quality and audio format YouTube offers to your session 
 Built with **Python · PySide6 (Qt 6) · yt-dlp · Node.js · FFmpeg**, styled with **shadcn/ui preset [`b56mLA`](https://ui.shadcn.com/create?preset=b56mLA)**.
 Created by **[Taha Kelley](https://github.com/Taha-Kelley)** together with a custom-built AI agent — see [How DiS was built](#how-dis-was-built).
 
+> **DiS for Android** (Android 10+, Kotlin, fully on-device engine) lives in [`android/`](android/README.md).
+
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Qt 6 / PySide6](https://img.shields.io/badge/Qt%206-PySide6%206.12-41CD52?logo=qt&logoColor=white)](https://doc.qt.io/qtforpython-6/)
 [![yt-dlp](https://img.shields.io/badge/yt--dlp-2026.12.12-FF0000?logo=youtube&logoColor=white)](https://github.com/yt-dlp/yt-dlp)
@@ -185,6 +187,27 @@ The full walkthrough lives in [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
 Application data is separate from the program folder; moving `dist\DiS` keeps your settings.
 
+## DiS for Android
+
+The Android app lives in [`android/`](android/README.md) — a native Kotlin app for **Android 10 and newer** (`minSdk 29`, `targetSdk 35`) with the same local-only design:
+
+- **On-device engine** — `youtubedl-android` 0.18.1 provides Python 3.12, FFmpeg and a JS runtime; the vendored `yt-dlp` 2026.12.12 zipapp is copied into private storage on first launch (the library's bundled copy stays as a fallback).
+- **Same options** — every video height/fps YouTube offers (merged to MP4/WebM/MKV), plus MP3 320/192/128 kbps, original M4A and lossless WAV.
+- **Library and share target** — history stays on the phone; sharing a YouTube link from any app opens DiS and fetches it immediately.
+- **Optional YouTube session** — Settings → *YouTube session* imports a Netscape `cookies.txt` when YouTube asks anonymous requests to prove they are human; nothing is uploaded anywhere.
+- **Saves to `Movies/DiS`** through MediaStore (folder name configurable in Settings) and posts download notifications.
+
+Build with JDK 17 and Android SDK platform 35:
+
+```powershell
+cd android
+.\gradlew.bat :app:assembleDebug      # debug APK (com.tahakelley.dis.debug)
+.\gradlew.bat :app:assembleRelease    # signed release, needs keystore.properties
+.\gradlew.bat :app:assembleRelease -Pdis.abis=arm64-v8a   # smaller, single-ABI APK
+```
+
+See [`android/README.md`](android/README.md) for signing setup, ABI selection and the engine asset pipeline.
+
 ## Privacy and ethics
 
 - **No DiS servers.** There are no accounts, analytics, ads, crash uploads, update checks or license validation anywhere in the code.
@@ -239,6 +262,7 @@ Observed on Windows 11, Python 3.12.10: **97 passed in 11.84 s**.
 │  └─ make_runtime.py       Stages local node.exe + ffmpeg/ffprobe into runtime/
 ├─ tests/                   Offline pytest suite + sanitised metadata fixture
 ├─ docs/                    User guide, architecture, screenshots
+├─ android/                 DiS for Android — Kotlin app, Gradle build, vendored yt-dlp
 └─ .github/                 CI workflow, issue forms, PR template, Dependabot
 ```
 
@@ -273,7 +297,7 @@ The project is open source so that the design, code and tests can be inspected, 
 
 ## Roadmap and limitations
 
-- Windows only is tested and packaged today.
+- Windows 10/11 (x64) and Android 10+ are built from this repository; the Android app is tested on Android 17 (arm64-v8a).
 - One download runs at a time; a playlist link downloads the single video it points to (`noplaylist`).
 - The 4K/8K option list is verified from saved metadata and offline end-to-end tests, not from a live 4K download.
 - Live YouTube extraction depends on yt-dlp; keeping `yt-dlp`, `yt-dlp-ejs` and FFmpeg current is the best fix when YouTube changes.

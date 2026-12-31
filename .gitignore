@@ -16,7 +16,7 @@ runtime/
 *.spec.bak
 
 # Local tooling / vendor downloads
-vendor/
+/vendor/
 node_modules/
 ui-shadcn-*.zip
 

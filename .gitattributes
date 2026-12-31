@@ -8,3 +8,7 @@
 *.exe binary
 *.bat text eol=crlf
 *.ps1 text eol=crlf
+
+# Binary files (Android wrapper, vendored yt-dlp zipapp)
+*.jar binary
+android/vendor/yt-dlp/yt-dlp binary

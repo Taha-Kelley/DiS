@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark theme: mirrors dis_app/theme.py DARK -->
+    <color name="bg">#0A0A0A</color>
+    <color name="surface">#171717</color>
+    <color name="surface_2">#262626</color>
+    <color name="surface_3">#2E2E2E</color>
+    <color name="stroke">#2A2A2A</color>
+    <color name="stroke_strong">#3F3F46</color>
+
+    <color name="text_primary">#FAFAFA</color>
+    <color name="text_secondary">#A1A1A1</color>
+    <color name="text_tertiary">#7C7C7C</color>
+    <color name="text_on_brand">#F0FDFA</color>
+
+    <color name="brand">#009689</color>
+    <color name="brand_bright">#00BBA7</color>
+    <color name="brand_soft">#042F2E</color>
+    <color name="brand_soft_text">#99F6E4</color>
+    <color name="brand_border">#00BBA7</color>
+
+    <color name="button_bg">#005F5A</color>
+    <color name="button_bg_pressed">#004F4B</color>
+    <color name="button_fg">#F0FDFA</color>
+    <color name="button_disabled_bg">#262626</color>
+    <color name="button_disabled_fg">#6B6B6B</color>
+
+    <color name="chip_bg">#262626</color>
+    <color name="chip_stroke">#333333</color>
+    <color name="input_bg">#0F0F0F</color>
+    <color name="divider">#262626</color>
+
+    <color name="error">#FF6467</color>
+    <color name="error_bg">#2A1416</color>
+    <color name="error_border">#5C2427</color>
+    <color name="success">#2DD4BF</color>
+    <color name="success_bg">#042F2E</color>
+
+    <color name="track">#262626</color>
+    <color name="scrim">#B3000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="icon_tint">#A1A1A1</color>
+    <color name="nav_inactive">#737373</color>
+    <color name="thumb_bg">#262626</color>
+    <color name="ripple">#33FFFFFF</color>
+    <color name="skeleton">#1F1F1F</color>
+    <color name="ic_launcher_bg">#00BBA7</color>
+</resources>
